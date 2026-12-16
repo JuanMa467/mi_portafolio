@@ -37,13 +37,67 @@ const PROJECTS = [
             "REST API",
         ],
     },
+    {
+        title: "StreamTunes",
+        description: `Plataforma nativa de streaming musical y autogestión diseñada para bandas independientes y colectivos underground. Combina reproducción de audio de alta fidelidad, sincronización de letras, panel analítico para músicos, aportes y liquidaciones con Mercado Pago, notificaciones push y soporte offline-first.`,
+        github: "https://github.com/PenoffPablo/STREAMTUNES_KIWI",
+        image: "/images/streamtunes/screen-01.jpg",
+        images: [
+            "/images/streamtunes/screen-01.jpg",
+            "/images/streamtunes/screen-02.jpg",
+            "/images/streamtunes/screen-03.jpg",
+            "/images/streamtunes/screen-04.jpg",
+            "/images/streamtunes/screen-05.jpg",
+            "/images/streamtunes/screen-06.jpg",
+            "/images/streamtunes/screen-07.jpg",
+            "/images/streamtunes/screen-08.jpg",
+            "/images/streamtunes/screen-09.jpg",
+            "/images/streamtunes/screen-10.jpg",
+        ],
+        imageFit: "contain",
+        tags: [
+            "Flutter",
+            "Dart",
+            "Supabase",
+            "Firebase",
+            "Mercado Pago",
+            "MVVM",
+            "Riverpod",
+            "Audio",
+            "Push Notifications",
+        ],
+    },
+    {
+        title: "Tropas Tunuyán",
+        description: `Catálogo web público y panel operativo integral para la gestión comercial de Tropas Tunuyán. Incluye punto de venta (POS), control de inventario, gestión de caja y finanzas, y control de turnos con arqueo ciego.`,
+        link: "https://tropastunuyan.vercel.app",
+        github: "https://github.com/PenoffPablo/tropas-tunuyan",
+        image: "/images/tropas-tunuyan/01-hero.png",
+        images: [
+            "/images/tropas-tunuyan/01-hero.png",
+            "/images/tropas-tunuyan/02-catalogo.png",
+            "/images/tropas-tunuyan/03-login.png",
+        ],
+        tags: [
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Supabase",
+            "PostgreSQL",
+            "React",
+            "Zustand",
+            "React Hook Form",
+            "Zod",
+        ],
+    },
 ];
 ---
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 pb-10">
     {
         PROJECTS.map((project) => {
-            const { title, description, image, tags, link, github } = project;
+            const { title, description, image, tags, link, github, imageFit } =
+                project;
             return (
                 <article class="flex flex-col group p-4 rounded-xl relative overflow-hidden bg-white/5 border border-white/10 reveal">
                     <div class="absolute inset-0 bg-white transition-all duration-1000 ease-out bg-[size:16px_16px] bg-[position:0_0,8px_8px] bg-[image:linear-gradient(45deg,#efefef_25%,rgba(239,239,239,0)_25%,rgba(239,239,239,0)_75%,#efefef_75%,#efefef),linear-gradient(45deg,#efefef_25%,rgba(239,239,239,0)_25%,rgba(239,239,239,0)_75%,#efefef_75%,#efefef)] [clip-path:polygon(0px_0px,0%_0px,0%_100%,0px_100%)]  z-0 pointer-events-none" />
@@ -54,11 +108,15 @@ const PROJECTS = [
 
                         <div class="w-full">
                             <div
-                                class="relative transition duration-500 ease-in-out transform shadow-xl overflow-hidden rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl border border-white/10 hover:border-white/20 hover:bg-white/5 cursor-zoom-in project-image-container"
+                                class="relative transition duration-500 ease-in-out transform shadow-xl overflow-hidden rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl border border-white/10 hover:border-white/20 hover:bg-white/5 cursor-zoom-in project-image-container bg-black/40"
                                 data-project={JSON.stringify(project)}
                             >
                                 <img
-                                    class="object-cover object-top w-full h-56 transition duration-500 sm:h-full"
+                                    class={`w-full h-56 transition duration-500 ${
+                                        imageFit === "contain"
+                                            ? "object-contain p-4"
+                                            : "object-cover object-top sm:h-full"
+                                    }`}
                                     src={image}
                                     alt={`Captura de pantalla del proyecto ${title}`}
                                 />
@@ -135,14 +193,14 @@ const PROJECTS = [
 <!-- Modal / Carrousel -->
 <dialog
     id="project-modal"
-    class="fixed inset-0 m-auto bg-transparent backdrop:bg-black/95 border-none outline-none p-0 overflow-y-auto rounded-3xl max-w-[95vw] w-full max-h-[90vh] reveal z-50"
+    class="fixed inset-0 m-auto bg-transparent backdrop:bg-black/95 border-none outline-none p-0 overflow-hidden rounded-3xl w-[95vw] max-w-6xl h-[88vh] max-h-[88vh] reveal z-50"
 >
     <div
-        class="relative w-full h-auto min-h-full flex flex-col md:flex-row bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
+        class="relative w-full h-full flex flex-col md:flex-row bg-[#0a0a0a] border border-white/10 rounded-3xl overflow-hidden shadow-2xl"
     >
         <!-- Lado del Carrusel -->
         <div
-            class="relative w-full md:w-2/3 h-[35vh] md:h-auto bg-black overflow-hidden group/carousel"
+            class="relative w-full md:w-2/3 h-[50vh] md:h-full bg-black overflow-hidden group/carousel shrink-0"
         >
             <div
                 id="carousel-track"
@@ -154,7 +212,8 @@ const PROJECTS = [
             <!-- Botones de navegación -->
             <button
                 id="prev-btn"
-                class="absolute left-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 p-2 rounded-full shadow-md opacity-0 group-hover/carousel:opacity-100 transition-opacity z-30"
+                class="absolute left-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md opacity-80 md:opacity-0 group-hover/carousel:opacity-100 transition-opacity z-30 cursor-pointer"
+                aria-label="Imagen anterior"
             >
                 <svg
                     class="size-5"
@@ -170,7 +229,8 @@ const PROJECTS = [
             </button>
             <button
                 id="next-btn"
-                class="absolute right-4 top-1/2 -translate-y-1/2 bg-white hover:bg-gray-100 p-2 rounded-full shadow-md opacity-0 group-hover/carousel:opacity-100 transition-opacity z-30"
+                class="absolute right-4 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-white p-2 rounded-full shadow-md opacity-80 md:opacity-0 group-hover/carousel:opacity-100 transition-opacity z-30 cursor-pointer"
+                aria-label="Siguiente imagen"
             >
                 <svg
                     class="size-5"
@@ -188,7 +248,7 @@ const PROJECTS = [
             <!-- Dots / Indicadores -->
             <div
                 id="carousel-dots"
-                class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-2 z-30"
+                class="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-30 bg-black/50 px-3 py-1.5 rounded-full backdrop-blur-sm"
             >
                 <!-- Se inyectarán aquí -->
             </div>
@@ -196,7 +256,7 @@ const PROJECTS = [
 
         <!-- Lado de Información -->
         <div
-            class="w-full md:w-1/3 p-6 md:p-10 flex flex-col justify-between bg-[#0f0f0f] border-t md:border-t-0 md:border-l border-white/5"
+            class="w-full md:w-1/3 flex-1 md:h-full overflow-y-auto p-6 md:p-10 flex flex-col justify-between bg-[#0f0f0f] border-t md:border-t-0 md:border-l border-white/5"
         >
             <div>
                 <h3
@@ -309,8 +369,8 @@ const PROJECTS = [
                     track.innerHTML = currentProject.images
                         .map(
                             (img) => `
-                    <div class="min-w-full h-full flex items-center justify-center">
-                        <img src="${img}" class="w-full h-full object-contain" />
+                    <div class="min-w-full w-full h-full flex items-center justify-center p-4 md:p-8">
+                        <img src="${img}" class="max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-2xl" />
                     </div>
                 `,
                         )
