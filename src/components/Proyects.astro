@@ -4,6 +4,50 @@ import Github from "./icons/github.astro";
 
 const PROJECTS = [
     {
+        title: "LavaFlow",
+        description: `Aplicación web progresiva (PWA) multi-negocio para la gestión operativa de lavanderías y alquiler de mobiliario para eventos. Incluye tablero diario con semáforo de urgencias, control de stock por fechas, precios escalonados con promos por cantidad, calendario de recorridos con Google Maps, generador de comprobantes descargables con logo por marca y sincronización offline-first con Supabase.`,
+        link: "https://gestion-pedidos-lavanderia.vercel.app/",
+        image: "/images/lavanderia/01-hoy-puro.png",
+        images: [
+            "/images/lavanderia/01-hoy-puro.png",
+            "/images/lavanderia/02-comprobante.png",
+            "/images/lavanderia/03-panel-oscuro.png",
+            "/images/lavanderia/04-recorrido-calido.png",
+        ],
+        tags: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Vite",
+            "PWA",
+            "Supabase",
+            "Zustand",
+            "Offline-First",
+        ],
+    },
+    {
+        title: "CuentasClaras",
+        description: `Aplicación web instalable (PWA) de finanzas personales y organización diaria con sincronización en tiempo real en la nube. Permite gestionar saldos separados en dinero virtual y efectivo, registrar movimientos y gastos fijos mensuales, seguir metas de ahorro con fotos, llevar cobros pendientes ("Me deben") y organizar tareas del día con drag & drop y tres temas visuales en vivo.`,
+        link: "https://mis-cuentas-metas.vercel.app/",
+        image: "/images/mis-cuentas/01-resumen-puro.png",
+        images: [
+            "/images/mis-cuentas/01-resumen-puro.png",
+            "/images/mis-cuentas/02-resumen-calido.png",
+            "/images/mis-cuentas/03-tareas-tablero.png",
+            "/images/mis-cuentas/04-me-deben.png",
+        ],
+        tags: [
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Vite",
+            "PWA",
+            "Firebase",
+            "Firestore",
+            "Google Auth",
+        ],
+    },
+    {
         title: "ParkScan",
         description: `Sistema automatizado para gestionar playas de estacionamiento que controla el ingreso y egreso de vehículos, monitorea la disponibilidad en tiempo real, gestiona pagos de forma segura y genera reportes para la toma de decisiones.`,
         link: "https://parkscan-ten.vercel.app/",
