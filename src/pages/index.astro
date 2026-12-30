@@ -15,6 +15,7 @@ import Loader from "../components/Loader.astro";
 import LineaAbajo from "../components/LineAbajo.astro";
 import Certificados from "../components/Certificados.astro";
 import Certificate from "../components/icons/Certificate.astro";
+import SobreMi from "../components/SobreMi.astro";
 ---
 
 <Layout
@@ -71,8 +72,56 @@ import Certificate from "../components/icons/Certificate.astro";
 						atenciojuanmanuel05@gmail.com
 					</SocialPill>
 				</li>
+				<li>
+					<a
+						href="/cv-juan-manuel-atencio.pdf"
+						download="CV-Juan-Manuel-Atencio.pdf"
+						class="inline-flex items-center justify-center gap-x-2 py-2 px-4 text-xs sm:text-sm font-semibold text-black bg-white rounded-full hover:bg-gray-200 transition-all"
+					>
+						<svg
+							class="size-4"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							viewBox="0 0 24 24"
+							aria-hidden="true"
+						>
+							<path
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"
+							></path>
+						</svg>
+						Descargar CV
+					</a>
+				</li>
 			</ul>
 		</main>
+	</SectionContainer>
+	<SectionContainer id="sobre-mi" className="px-4 reveal">
+		<div class="mb-6 flex gap-x-2 items-center text-white">
+			<svg
+				class="size-7 shrink-0"
+				fill="none"
+				stroke="currentColor"
+				stroke-width="2"
+				viewBox="0 0 24 24"
+				aria-hidden="true"
+			>
+				<path
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+				></path>
+			</svg>
+			<div class="ml-2">
+				<h2 class="text-3xl md:text-4xl font-bold text-white">
+					Acerca de <span style="color: var(--accent)">Mí</span>
+				</h2>
+				<LineaAbajo />
+			</div>
+		</div>
+		<SobreMi />
 	</SectionContainer>
 	<SectionContainer id="experiencia" className="px-4 reveal">
 		<h2

@@ -2,9 +2,27 @@
 import TecnologiaPill from "./TecnologiaPill.astro";
 import Github from "./icons/github.astro";
 
-const PROJECTS = [
+type ProjectCategory = "propios" | "universitarios" | "proximos";
+
+interface ProjectItem {
+    title: string;
+    category: ProjectCategory;
+    modality?: "Individual" | "En grupo" | "Próximamente";
+    description: string;
+    link?: string;
+    github?: string;
+    image?: string;
+    images: string[];
+    imageFit?: "cover" | "contain";
+    tags: string[];
+    comingSoon?: boolean;
+}
+
+const PROJECTS: ProjectItem[] = [
     {
         title: "LavaFlow",
+        category: "propios",
+        modality: "Individual",
         description: `Aplicación web progresiva (PWA) multi-negocio para la gestión operativa de lavanderías y alquiler de mobiliario para eventos. Incluye tablero diario con semáforo de urgencias, control de stock por fechas, precios escalonados con promos por cantidad, calendario de recorridos con Google Maps, generador de comprobantes descargables con logo por marca y sincronización offline-first con Supabase.`,
         link: "https://gestion-pedidos-lavanderia.vercel.app/",
         image: "/images/lavanderia/01-hoy-puro.png",
@@ -27,7 +45,9 @@ const PROJECTS = [
     },
     {
         title: "CuentasClaras",
-        description: `Aplicación web instalable (PWA) de finanzas personales y organización diaria con sincronización en tiempo real en la nube. Permite gestionar saldos separados en dinero virtual y efectivo, registrar movimientos y gastos fijos mensuales, seguir metas de ahorro con fotos, llevar cobros pendientes ("Me deben") y organizar tareas del día con drag & drop y tres temas visuales en vivo.`,
+        category: "propios",
+        modality: "Individual",
+        description: `Aplicación web instalable (PWA) de finanzas personales y organización diaria con sincronización en tiempo real en la nube. Permite gestionar saldos separados en dinero virtual y efectivo, registrar movimientos y gastos fijos mensuales, seguir metas de ahorro con fotos, llevar cobros pendientes ("Me deben"), guardar notas y claves, y organizar tareas del día con drag & drop y tres temas visuales en vivo.`,
         link: "https://mis-cuentas-metas.vercel.app/",
         image: "/images/mis-cuentas/01-resumen-puro.png",
         images: [
@@ -48,41 +68,34 @@ const PROJECTS = [
         ],
     },
     {
-        title: "ParkScan",
-        description: `Sistema automatizado para gestionar playas de estacionamiento que controla el ingreso y egreso de vehículos, monitorea la disponibilidad en tiempo real, gestiona pagos de forma segura y genera reportes para la toma de decisiones.`,
-        link: "https://parkscan-ten.vercel.app/",
-        github: "https://github.com/PenoffPablo/ParkScan",
-        image: "/images/parkscand.webp",
+        title: "Tropas Tunuyán",
+        category: "universitarios",
+        modality: "En grupo",
+        description: `Catálogo web público y panel operativo integral para la gestión comercial de Tropas Tunuyán. Incluye punto de venta (POS), control de inventario, gestión de caja y finanzas, y control de turnos con arqueo ciego.`,
+        link: "https://tropastunuyan.vercel.app",
+        github: "https://github.com/PenoffPablo/tropas-tunuyan",
+        image: "/images/tropas-tunuyan/01-hero.png",
         images: [
-            "/images/parkscand.webp",
-            "/images/parkscand.webp",
-            "/images/parkscand.webp",
-        ],
-        tags: ["HTML", "Tailwind", "JavaScript", "React", "Supabase"],
-    },
-    {
-        title: "Actas de Infracción",
-        description: `Sistema de Gestión de Actas de Infracción de Tránsito: aplicación web fullstack para la digitalización y administración de actas de constatación. Permite registrar conductores, vehículos, tipos de infracciones y emitir reportes. Arquitectura desacoplada con API REST en Spring Boot 3 + Java 17 y SPA en React (Vite), integrados automáticamente mediante Gradle.`,
-        link: "https://actasdeinfraccion.vercel.app/",
-        github: "https://github.com/JuanMa467/Java-SpringBoot-ActasDeInfraccion",
-        image: "/images/actas_infraccion.png",
-        images: [
-            "/images/actas_infraccion.png",
-            "/images/actas_infraccion2.png",
+            "/images/tropas-tunuyan/01-hero.png",
+            "/images/tropas-tunuyan/02-catalogo.png",
+            "/images/tropas-tunuyan/03-login.png",
         ],
         tags: [
-            "Java",
-            "Spring Boot",
+            "Next.js",
+            "TypeScript",
+            "Tailwind CSS",
+            "Supabase",
+            "PostgreSQL",
             "React",
-            "Vite",
-            "H2 Database",
-            "Gradle",
-            "Bootstrap",
-            "REST API",
+            "Zustand",
+            "React Hook Form",
+            "Zod",
         ],
     },
     {
         title: "StreamTunes",
+        category: "universitarios",
+        modality: "En grupo",
         description: `Plataforma nativa de streaming musical y autogestión diseñada para bandas independientes y colectivos underground. Combina reproducción de audio de alta fidelidad, sincronización de letras, panel analítico para músicos, aportes y liquidaciones con Mercado Pago, notificaciones push y soporte offline-first.`,
         github: "https://github.com/PenoffPablo/STREAMTUNES_KIWI",
         image: "/images/streamtunes/screen-01.jpg",
@@ -112,64 +125,181 @@ const PROJECTS = [
         ],
     },
     {
-        title: "Tropas Tunuyán",
-        description: `Catálogo web público y panel operativo integral para la gestión comercial de Tropas Tunuyán. Incluye punto de venta (POS), control de inventario, gestión de caja y finanzas, y control de turnos con arqueo ciego.`,
-        link: "https://tropastunuyan.vercel.app",
-        github: "https://github.com/PenoffPablo/tropas-tunuyan",
-        image: "/images/tropas-tunuyan/01-hero.png",
+        title: "ParkScan",
+        category: "universitarios",
+        modality: "En grupo",
+        description: `Sistema automatizado para gestionar playas de estacionamiento que controla el ingreso y egreso de vehículos, monitorea la disponibilidad en tiempo real, gestiona pagos de forma segura y genera reportes para la toma de decisiones.`,
+        link: "https://parkscan-ten.vercel.app/",
+        github: "https://github.com/PenoffPablo/ParkScan",
+        image: "/images/parkscand.webp",
         images: [
-            "/images/tropas-tunuyan/01-hero.png",
-            "/images/tropas-tunuyan/02-catalogo.png",
-            "/images/tropas-tunuyan/03-login.png",
+            "/images/parkscand.webp",
+            "/images/parkscand.webp",
+            "/images/parkscand.webp",
+        ],
+        tags: ["HTML", "Tailwind", "JavaScript", "React", "Supabase"],
+    },
+    {
+        title: "Actas de Infracción",
+        category: "universitarios",
+        modality: "Individual",
+        description: `Sistema de Gestión de Actas de Infracción de Tránsito: aplicación web fullstack para la digitalización y administración de actas de constatación. Permite registrar conductores, vehículos, tipos de infracciones y emitir reportes. Arquitectura desacoplada con API REST en Spring Boot 3 + Java 17 y SPA en React (Vite), integrados automáticamente mediante Gradle.`,
+        link: "https://actasdeinfraccion.vercel.app/",
+        github: "https://github.com/JuanMa467/Java-SpringBoot-ActasDeInfraccion",
+        image: "/images/actas_infraccion.png",
+        images: [
+            "/images/actas_infraccion.png",
+            "/images/actas_infraccion2.png",
         ],
         tags: [
-            "Next.js",
-            "TypeScript",
-            "Tailwind CSS",
-            "Supabase",
-            "PostgreSQL",
+            "Java",
+            "Spring Boot",
             "React",
-            "Zustand",
-            "React Hook Form",
-            "Zod",
+            "Vite",
+            "H2 Database",
+            "Gradle",
+            "Bootstrap",
+            "REST API",
         ],
     },
+    {
+        title: "AconCode",
+        category: "proximos",
+        modality: "Próximamente",
+        comingSoon: true,
+        description: `Nuevo proyecto en desarrollo junto a AconCode. Plataforma web moderna pensada para brindar soluciones digitales a medida, combinando arquitectura escalable, diseño cuidado y foco en la experiencia del usuario. Muy pronto disponible con vista previa y demo en vivo.`,
+        images: [],
+        tags: ["AconCode", "Full-Stack", "TypeScript", "En desarrollo"],
+    },
 ];
+
+const counts = {
+    propios: PROJECTS.filter((p) => p.category === "propios").length,
+    universitarios: PROJECTS.filter((p) => p.category === "universitarios").length,
+    proximos: PROJECTS.filter((p) => p.category === "proximos").length,
+    todos: PROJECTS.length,
+};
 ---
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-12 pb-10">
+<!-- Pestañas de categoría para mantener el scroll liviano en mobile -->
+<div class="mb-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Categorías de proyectos">
+    <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-project-tab="propios"
+        class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white text-black border-white"
+    >
+        Propios ({counts.propios})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-project-tab="universitarios"
+        class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        Universitarios ({counts.universitarios})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-project-tab="proximos"
+        class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        Próximos ({counts.proximos})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-project-tab="todos"
+        class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        Todos ({counts.todos})
+    </button>
+</div>
+
+<div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 pb-10">
     {
         PROJECTS.map((project) => {
-            const { title, description, image, tags, link, github, imageFit } =
-                project;
+            const {
+                title,
+                category,
+                modality,
+                description,
+                image,
+                tags,
+                link,
+                github,
+                imageFit,
+                comingSoon,
+            } = project;
+            const hiddenInitially = category !== "propios";
             return (
-                <article class="flex flex-col group p-4 rounded-xl relative overflow-hidden bg-white/5 border border-white/10 reveal">
-                    <div class="absolute inset-0 bg-white transition-all duration-1000 ease-out bg-[size:16px_16px] bg-[position:0_0,8px_8px] bg-[image:linear-gradient(45deg,#efefef_25%,rgba(239,239,239,0)_25%,rgba(239,239,239,0)_75%,#efefef_75%,#efefef),linear-gradient(45deg,#efefef_25%,rgba(239,239,239,0)_25%,rgba(239,239,239,0)_75%,#efefef_75%,#efefef)] [clip-path:polygon(0px_0px,0%_0px,0%_100%,0px_100%)]  z-0 pointer-events-none" />
+                <article
+                    data-category={category}
+                    class={`project-card flex flex-col group p-4 rounded-xl relative overflow-hidden bg-white/5 border border-white/10 reveal ${
+                        hiddenInitially ? "hidden" : ""
+                    }`}
+                >
                     <div class="relative z-10 flex flex-col h-full space-y-4">
-                        <h3 class="text-2xl font-bold text-white transition-colors duration-500">
-                            {title}
-                        </h3>
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-2xl font-bold text-white transition-colors duration-500">
+                                {title}
+                            </h3>
+                            {modality && (
+                                <span
+                                    class={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border shrink-0 ${
+                                        comingSoon
+                                            ? "bg-blue-500/15 text-blue-300 border-blue-500/35"
+                                            : modality === "En grupo"
+                                            ? "bg-white/10 text-white/80 border-white/15"
+                                            : "bg-white/5 text-white/70 border-white/10"
+                                    }`}
+                                >
+                                    {modality}
+                                </span>
+                            )}
+                        </div>
 
                         <div class="w-full">
-                            <div
-                                class="relative transition duration-500 ease-in-out transform shadow-xl overflow-hidden rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl border border-white/10 hover:border-white/20 hover:bg-white/5 cursor-zoom-in project-image-container bg-black/40"
-                                data-project={JSON.stringify(project)}
-                            >
-                                <img
-                                    class={`w-full h-56 transition duration-500 ${
-                                        imageFit === "contain"
-                                            ? "object-contain p-4"
-                                            : "object-cover object-top sm:h-full"
-                                    }`}
-                                    src={image}
-                                    alt={`Captura de pantalla del proyecto ${title}`}
-                                />
-                                <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
-                                    <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm border border-white/20">
-                                        Ver Galería
+                            {comingSoon ? (
+                                <div class="relative h-56 rounded-xl border border-dashed border-blue-500/40 bg-gradient-to-br from-blue-950/50 via-[#0d1018] to-[#0a0a0a] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-3">
+                                        <span class="size-2 rounded-full bg-blue-400 animate-pulse" />
+                                        En desarrollo
                                     </span>
+                                    <p class="text-2xl font-extrabold tracking-tight text-white">
+                                        Acon<span style="color: var(--accent)">Code</span>
+                                    </p>
+                                    <p class="text-xs text-white/60 mt-1.5 max-w-xs">
+                                        Próximo lanzamiento · Muy pronto disponible para probar en vivo
+                                    </p>
                                 </div>
-                            </div>
+                            ) : (
+                                <div
+                                    class="relative transition duration-500 ease-in-out transform shadow-xl overflow-hidden rounded-xl sm:rounded-xl md:group-hover:-translate-y-1 md:group-hover:shadow-2xl border border-white/10 hover:border-white/20 hover:bg-white/5 cursor-zoom-in project-image-container bg-black/40"
+                                    data-project={JSON.stringify(project)}
+                                >
+                                    <img
+                                        class={`w-full h-56 transition duration-500 ${
+                                            imageFit === "contain"
+                                                ? "object-contain p-4"
+                                                : "object-cover object-top"
+                                        }`}
+                                        src={image}
+                                        alt={`Captura de pantalla del proyecto ${title}`}
+                                        loading="lazy"
+                                    />
+                                    <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center z-20">
+                                        <span class="text-white font-medium bg-black/50 px-4 py-2 rounded-full backdrop-blur-sm border border-white/20">
+                                            Ver Galería
+                                        </span>
+                                    </div>
+                                </div>
+                            )}
                         </div>
 
                         <div class="w-full flex flex-col justify-between flex-1">
@@ -183,49 +313,51 @@ const PROJECTS = [
                                         </li>
                                     ))}
                                 </ul>
-                                <div class="mb-4 text-white/95 text-pretty">
+                                <div class="mb-4 text-sm sm:text-base text-white/90 text-pretty leading-relaxed">
                                     <p>{description}</p>
                                 </div>
                             </div>
 
-                            <footer class="flex items-end justify-start mt-4 gap-x-4">
-                                {github && (
-                                    <a
-                                        href={github}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:text-white"
-                                    >
-                                        <Github class="size-4" />
-                                        Código
-                                    </a>
-                                )}
-                                {link && (
-                                    <a
-                                        href={link}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/10 border border-white/10 rounded-full hover:bg-white/20 hover:text-white"
-                                    >
-                                        Saber más
-                                        <svg
-                                            class="size-4"
-                                            aria-hidden="true"
-                                            xmlns="http://www.w3.org/2000/svg"
-                                            fill="none"
-                                            viewBox="0 0 24 24"
+                            {(github || link) && (
+                                <footer class="flex items-end justify-start mt-4 gap-x-3">
+                                    {github && (
+                                        <a
+                                            href={github}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:text-white"
                                         >
-                                            <path
-                                                stroke="currentColor"
-                                                stroke-linecap="round"
-                                                stroke-linejoin="round"
-                                                stroke-width="2"
-                                                d="M19 12H5m14 0-4 4m4-4-4-4"
-                                            />
-                                        </svg>
-                                    </a>
-                                )}
-                            </footer>
+                                            <Github class="size-4" />
+                                            Código
+                                        </a>
+                                    )}
+                                    {link && (
+                                        <a
+                                            href={link}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/10 border border-white/10 rounded-full hover:bg-white/20 hover:text-white"
+                                        >
+                                            Saber más
+                                            <svg
+                                                class="size-4"
+                                                aria-hidden="true"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                            >
+                                                <path
+                                                    stroke="currentColor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="2"
+                                                    d="M19 12H5m14 0-4 4m4-4-4-4"
+                                                />
+                                            </svg>
+                                        </a>
+                                    )}
+                                </footer>
+                            )}
                         </div>
                     </div>
                 </article>
@@ -346,6 +478,48 @@ const PROJECTS = [
 </dialog>
 
 <script>
+    // Filtrado de proyectos por pestaña
+    const tabs = document.querySelectorAll<HTMLButtonElement>(".project-tab");
+    const cards = document.querySelectorAll<HTMLElement>(".project-card");
+
+    const activeClasses = ["bg-white", "text-black", "border-white"];
+    const inactiveClasses = [
+        "bg-white/5",
+        "text-white/80",
+        "border-white/10",
+        "hover:bg-white/10",
+        "hover:text-white",
+    ];
+
+    tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const selected = tab.dataset.projectTab || "propios";
+
+            tabs.forEach((t) => {
+                const isSelected = t === tab;
+                t.setAttribute("aria-selected", String(isSelected));
+                if (isSelected) {
+                    t.classList.remove(...inactiveClasses);
+                    t.classList.add(...activeClasses);
+                } else {
+                    t.classList.remove(...activeClasses);
+                    t.classList.add(...inactiveClasses);
+                }
+            });
+
+            cards.forEach((card) => {
+                const match =
+                    selected === "todos" || card.dataset.category === selected;
+                if (match) {
+                    card.classList.remove("hidden");
+                    card.classList.add("active");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        });
+    });
+
     interface Project {
         title: string;
         description: string;
@@ -373,7 +547,6 @@ const PROJECTS = [
         if (!track || !currentProject) return;
         track.style.transform = `translateX(-${currentIndex * 100}%)`;
 
-        // Actualizar dots
         const dots = dotsContainer?.querySelectorAll("div");
         dots?.forEach((dot, idx) => {
             if (idx === currentIndex) {
@@ -404,11 +577,10 @@ const PROJECTS = [
                 if (!data || !modal) return;
 
                 currentProject = JSON.parse(data);
-                if (!currentProject) return;
+                if (!currentProject || !currentProject.images.length) return;
 
                 currentIndex = 0;
 
-                // Inyectar imágenes
                 if (track) {
                     track.innerHTML = currentProject.images
                         .map(
@@ -421,7 +593,6 @@ const PROJECTS = [
                         .join("");
                 }
 
-                // Inyectar Dots
                 if (dotsContainer) {
                     dotsContainer.innerHTML = currentProject.images
                         .map(
@@ -432,7 +603,6 @@ const PROJECTS = [
                         .join("");
                 }
 
-                // Llenar información
                 if (titleEl) titleEl.textContent = currentProject.title;
                 if (descEl) descEl.textContent = currentProject.description;
 
