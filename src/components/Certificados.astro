@@ -11,9 +11,26 @@ interface Certificado {
     credentialUrl?: string;
     credentialId?: string;
     skills?: string[];
+    featured?: boolean;
 }
 
 const CERTIFICADOS: Certificado[] = [
+    {
+        title: "Técnico en Electrónica",
+        issuer: 'Esc. N° 4-011 "Capitán Daniel Fernando Manzotti" · DGE Mendoza',
+        date: "15 de diciembre de 2023",
+        description:
+            'Título de Educación Secundaria Técnica otorgado por la Dirección de Educación Técnica y Trabajo de la Provincia de Mendoza. Formación integral en electrónica analógica y digital, circuitos, lógica aplicada y diagnóstico técnico — la base analítica sobre la que construí mi carrera en desarrollo de software.',
+        image: "/images/certificados/titulo-tecnico-electronica.jpg",
+        credentialId: "Dirección de Educación Técnica y Trabajo · Mendoza",
+        skills: [
+            "Electrónica",
+            "Sistemas Digitales",
+            "Lógica Aplicada",
+            "Educación Técnica",
+        ],
+        featured: true,
+    },
     {
         title: "Experto en Arquitectura y Desarrollo de Inteligencia Artificial",
         issuer: "Gobierno de Mendoza · Fundación Santísima Trinidad",
@@ -93,14 +110,32 @@ const CERTIFICADOS: Certificado[] = [
                 credentialUrl,
                 credentialId,
                 skills = [],
+                featured = false,
             } = cert;
             return (
-                <article class="flex flex-col justify-between group p-5 rounded-xl relative overflow-hidden bg-white/5 border border-white/10 hover:border-blue-500/40 transition-all duration-300 reveal">
-                    <div class="flex flex-col space-y-4">
+                <article
+                    class:list={[
+                        "flex flex-col justify-between group p-5 rounded-xl relative overflow-hidden bg-white/5 border transition-all duration-300 reveal",
+                        featured
+                            ? "md:col-span-2 md:p-6 border-blue-500/35 hover:border-blue-400/60"
+                            : "border-white/10 hover:border-blue-500/40",
+                    ]}
+                >
+                    <div
+                        class:list={[
+                            "flex flex-col",
+                            featured
+                                ? "md:grid md:grid-cols-12 md:gap-6 md:items-center space-y-4 md:space-y-0"
+                                : "space-y-4",
+                        ]}
+                    >
                         {image ? (
                             <button
                                 type="button"
-                                class="relative w-full h-52 bg-white overflow-hidden rounded-lg border border-white/10 hover:border-white/20 cursor-zoom-in certificate-trigger text-left"
+                                class:list={[
+                                    "relative w-full bg-white overflow-hidden rounded-lg border border-white/10 hover:border-white/20 cursor-zoom-in certificate-trigger text-left",
+                                    featured ? "h-56 md:h-64 md:col-span-5" : "h-52",
+                                ]}
                                 data-certificate={JSON.stringify(cert)}
                                 aria-label={`Ampliar certificado ${title}`}
                             >
@@ -112,7 +147,7 @@ const CERTIFICADOS: Certificado[] = [
                                 />
                                 <div class="absolute inset-0 bg-black/55 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                                     <span class="text-white text-sm font-medium bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-sm border border-white/20">
-                                        Ver certificado
+                                        {featured ? "Ver título" : "Ver certificado"}
                                     </span>
                                 </div>
                             </button>
@@ -134,42 +169,54 @@ const CERTIFICADOS: Certificado[] = [
                             </div>
                         )}
 
-                        <div class="space-y-2">
-                            {image && (
-                                <div class="flex items-center justify-between gap-2 text-xs">
-                                    <span class="font-medium text-blue-400">
-                                        {issuer}
+                        <div class:list={["flex flex-col space-y-3", featured && "md:col-span-7"]}>
+                            <div class="space-y-2">
+                                {featured && (
+                                    <span class="inline-block text-[11px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                                        Título Técnico Secundario
                                     </span>
-                                    <time class="text-white/60">{date}</time>
-                                </div>
-                            )}
+                                )}
+                                {image && (
+                                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                        <span class="font-medium text-blue-400">
+                                            {issuer}
+                                        </span>
+                                        <time class="text-white/60">{date}</time>
+                                    </div>
+                                )}
 
-                            <h3 class="text-xl font-bold text-white leading-snug">
-                                {title}
-                            </h3>
+                                <h3
+                                    class:list={[
+                                        "font-bold text-white leading-snug",
+                                        featured ? "text-2xl" : "text-xl",
+                                    ]}
+                                >
+                                    {title}
+                                </h3>
 
-                            {credentialId && (
-                                <p class="text-xs font-mono text-white/50">
-                                    Credencial: {credentialId}
-                                </p>
-                            )}
+                                {credentialId && (
+                                    <p class="text-xs font-mono text-white/50">
+                                        Credencial: {credentialId}
+                                    </p>
+                                )}
 
-                            {description && (
-                                <p class="text-sm text-white/80 text-pretty leading-relaxed">
-                                    {description}
-                                </p>
+                                {description && (
+                                    <p class="text-sm text-white/80 text-pretty leading-relaxed">
+                                        {description}
+                                    </p>
+                                )}
+                            </div>
+
+                            {skills.length > 0 && (
+                                <ul class="flex flex-wrap gap-2 pt-1">
+                                    {skills.map((skill) => (
+                                        <li>
+                                            <TecnologiaPill>{skill}</TecnologiaPill>
+                                        </li>
+                                    ))}
+                                </ul>
                             )}
                         </div>
-
-                        {skills.length > 0 && (
-                            <ul class="flex flex-wrap gap-2 pt-1">
-                                {skills.map((skill) => (
-                                    <li>
-                                        <TecnologiaPill>{skill}</TecnologiaPill>
-                                    </li>
-                                ))}
-                            </ul>
-                        )}
                     </div>
 
                     {(image || credentialUrl) && (
