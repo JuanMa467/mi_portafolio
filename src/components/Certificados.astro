@@ -2,8 +2,11 @@
 import TecnologiaPill from "./TecnologiaPill.astro";
 import CertificateIcon from "./icons/Certificate.astro";
 
+type CertificadoCategory = "diplomas" | "cursos";
+
 interface Certificado {
     title: string;
+    category: CertificadoCategory;
     issuer: string;
     date: string;
     description?: string;
@@ -17,6 +20,7 @@ interface Certificado {
 const CERTIFICADOS: Certificado[] = [
     {
         title: "Técnico en Electrónica",
+        category: "diplomas",
         issuer: 'Esc. N° 4-011 "Capitán Daniel Fernando Manzotti" · DGE Mendoza',
         date: "15 de diciembre de 2023",
         description:
@@ -33,6 +37,7 @@ const CERTIFICADOS: Certificado[] = [
     },
     {
         title: "Experto en Arquitectura y Desarrollo de Inteligencia Artificial",
+        category: "cursos",
         issuer: "Gobierno de Mendoza · Fundación Santísima Trinidad",
         date: "Noviembre 2026",
         description:
@@ -49,6 +54,7 @@ const CERTIFICADOS: Certificado[] = [
     },
     {
         title: "Model Context Protocol: Advanced topics",
+        category: "cursos",
         issuer: "Claude Academy · Anthropic",
         date: "26 de noviembre de 2026",
         description:
@@ -61,6 +67,7 @@ const CERTIFICADOS: Certificado[] = [
     },
     {
         title: "Introduction to Model Context Protocol",
+        category: "cursos",
         issuer: "Claude Academy · Anthropic",
         date: "26 de noviembre de 2026",
         description:
@@ -73,6 +80,7 @@ const CERTIFICADOS: Certificado[] = [
     },
     {
         title: "Claude Code in action",
+        category: "cursos",
         issuer: "Claude Academy · Anthropic",
         date: "23 de noviembre de 2026",
         description:
@@ -85,6 +93,7 @@ const CERTIFICADOS: Certificado[] = [
     },
     {
         title: "Claude Code 101",
+        category: "cursos",
         issuer: "Claude Academy · Anthropic",
         date: "16 de noviembre de 2026",
         description:
@@ -96,13 +105,51 @@ const CERTIFICADOS: Certificado[] = [
         skills: ["Claude Code", "AI", "Anthropic"],
     },
 ];
+
+const certCounts = {
+    todos: CERTIFICADOS.length,
+    diplomas: CERTIFICADOS.filter((c) => c.category === "diplomas").length,
+    cursos: CERTIFICADOS.filter((c) => c.category === "cursos").length,
+};
 ---
+
+<!-- Pestañas de certificados -->
+<div class="mb-6 flex flex-wrap items-center gap-2" role="tablist" aria-label="Categorías de certificados">
+    <button
+        type="button"
+        role="tab"
+        aria-selected="true"
+        data-cert-tab="todos"
+        class="cert-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white text-black border-white"
+    >
+        Todos ({certCounts.todos})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-cert-tab="diplomas"
+        class="cert-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        Diplomas ({certCounts.diplomas})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-cert-tab="cursos"
+        class="cert-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        Cursos ({certCounts.cursos})
+    </button>
+</div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pb-10">
     {
         CERTIFICADOS.map((cert) => {
             const {
                 title,
+                category,
                 issuer,
                 date,
                 description,
@@ -114,8 +161,9 @@ const CERTIFICADOS: Certificado[] = [
             } = cert;
             return (
                 <article
+                    data-cert-category={category}
                     class:list={[
-                        "flex flex-col justify-between group p-5 rounded-xl relative overflow-hidden bg-white/5 border transition-all duration-300 reveal",
+                        "cert-card flex flex-col justify-between group p-5 rounded-xl relative overflow-hidden bg-white/5 border transition-all duration-300 reveal",
                         featured
                             ? "md:col-span-2 md:p-6 border-blue-500/35 hover:border-blue-400/60"
                             : "border-white/10 hover:border-blue-500/40",
@@ -133,7 +181,7 @@ const CERTIFICADOS: Certificado[] = [
                             <button
                                 type="button"
                                 class:list={[
-                                    "relative w-full bg-white overflow-hidden rounded-lg border border-white/10 hover:border-white/20 cursor-zoom-in certificate-trigger text-left",
+                                    "relative w-full bg-black overflow-hidden rounded-lg border border-white/10 hover:border-white/20 cursor-zoom-in certificate-trigger text-left",
                                     featured ? "h-56 md:h-64 md:col-span-5" : "h-52",
                                 ]}
                                 data-certificate={JSON.stringify(cert)}
@@ -322,6 +370,49 @@ const CERTIFICADOS: Certificado[] = [
 </dialog>
 
 <script>
+    // Filtrado de certificados por pestaña
+    const certTabs = document.querySelectorAll<HTMLButtonElement>(".cert-tab");
+    const certCards = document.querySelectorAll<HTMLElement>(".cert-card");
+
+    const certActiveClasses = ["bg-white", "text-black", "border-white"];
+    const certInactiveClasses = [
+        "bg-white/5",
+        "text-white/80",
+        "border-white/10",
+        "hover:bg-white/10",
+        "hover:text-white",
+    ];
+
+    certTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+            const selected = tab.dataset.certTab || "todos";
+
+            certTabs.forEach((t) => {
+                const isSelected = t === tab;
+                t.setAttribute("aria-selected", String(isSelected));
+                if (isSelected) {
+                    t.classList.remove(...certInactiveClasses);
+                    t.classList.add(...certActiveClasses);
+                } else {
+                    t.classList.remove(...certActiveClasses);
+                    t.classList.add(...certInactiveClasses);
+                }
+            });
+
+            certCards.forEach((card) => {
+                const match =
+                    selected === "todos" ||
+                    card.dataset.certCategory === selected;
+                if (match) {
+                    card.classList.remove("hidden");
+                    card.classList.add("active");
+                } else {
+                    card.classList.add("hidden");
+                }
+            });
+        });
+    });
+
     interface Certificado {
         title: string;
         issuer: string;

@@ -2,15 +2,16 @@
 import TecnologiaPill from "./TecnologiaPill.astro";
 import Github from "./icons/github.astro";
 
-type ProjectCategory = "propios" | "universitarios" | "proximos";
+type ProjectCategory = "propios" | "aconcode" | "universitarios" | "proximos";
 
 interface ProjectItem {
     title: string;
     category: ProjectCategory;
-    modality?: "Individual" | "En grupo" | "Próximamente";
+    modality?: "Individual" | "En grupo" | "Estudio / Empresa" | "En pulido";
     description: string;
     link?: string;
     github?: string;
+    instagram?: string;
     image?: string;
     images: string[];
     imageFit?: "cover" | "contain";
@@ -164,17 +165,50 @@ const PROJECTS: ProjectItem[] = [
     },
     {
         title: "AconCode",
+        category: "aconcode",
+        modality: "Estudio / Empresa",
+        description: `Nuestra empresa de desarrollo de software y soluciones web a medida en Mendoza, donde diseñamos, desarrollamos y comercializamos plataformas, landing pages y sistemas para negocios y pymes (junto a nuestra vidriera de proyectos en Instagram). El sitio oficial incluye cotizador interactivo en tiempo real con conversión multi-moneda (ARS/USD en vivo), generador automático de presupuestos en PDF, planes escalables, mantenimiento y casos de éxito reales.`,
+        link: "https://aconcode.vercel.app/",
+        instagram: "https://instagram.com/aconcode",
+        image: "/images/aconcode/aconcode-hero.webp",
+        images: [
+            "/images/aconcode/aconcode-hero.webp",
+            "/images/aconcode/aconcode-planes.webp",
+            "/images/aconcode/aconcode-proyectos.webp",
+        ],
+        tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "jsPDF",
+            "Multi-moneda",
+            "Cotizador en vivo",
+        ],
+    },
+    {
+        title: "Gastronomía MZA",
         category: "proximos",
-        modality: "Próximamente",
+        modality: "En pulido",
         comingSoon: true,
-        description: `Nuevo proyecto en desarrollo junto a AconCode. Plataforma web moderna pensada para brindar soluciones digitales a medida, combinando arquitectura escalable, diseño cuidado y foco en la experiencia del usuario. Muy pronto disponible con vista previa y demo en vivo.`,
+        description: `Plataforma integral de pedidos online pensada para restaurantes, bares, pizzerías y cafeterías. Incluye carta digital, carrito, checkout con delivery (mapa interactivo con Leaflet y zonas), take away y pedidos desde la mesa con QR firmados, carga de comprobantes de transferencia, panel de recepción con comanda imprimible en ticketera de 80 mm y tablero de cocina en tiempo real. Actualmente puliendo los últimos detalles para su lanzamiento.`,
         images: [],
-        tags: ["AconCode", "Full-Stack", "TypeScript", "En desarrollo"],
+        tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Prisma",
+            "PostgreSQL",
+            "Leaflet",
+            "QR Mesas",
+        ],
     },
 ];
 
 const counts = {
     propios: PROJECTS.filter((p) => p.category === "propios").length,
+    aconcode: PROJECTS.filter((p) => p.category === "aconcode").length,
     universitarios: PROJECTS.filter((p) => p.category === "universitarios").length,
     proximos: PROJECTS.filter((p) => p.category === "proximos").length,
     todos: PROJECTS.length,
@@ -191,6 +225,15 @@ const counts = {
         class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white text-black border-white"
     >
         Propios ({counts.propios})
+    </button>
+    <button
+        type="button"
+        role="tab"
+        aria-selected="false"
+        data-project-tab="aconcode"
+        class="project-tab px-4 py-2 rounded-full text-xs sm:text-sm font-medium border transition-all cursor-pointer bg-white/5 text-white/80 border-white/10 hover:bg-white/10 hover:text-white"
+    >
+        AconCode ({counts.aconcode})
     </button>
     <button
         type="button"
@@ -233,6 +276,7 @@ const counts = {
                 tags,
                 link,
                 github,
+                instagram,
                 imageFit,
                 comingSoon,
             } = project;
@@ -252,7 +296,7 @@ const counts = {
                             {modality && (
                                 <span
                                     class={`text-[11px] font-mono px-2.5 py-0.5 rounded-full border shrink-0 ${
-                                        comingSoon
+                                        comingSoon || category === "aconcode"
                                             ? "bg-blue-500/15 text-blue-300 border-blue-500/35"
                                             : modality === "En grupo"
                                             ? "bg-white/10 text-white/80 border-white/15"
@@ -269,13 +313,13 @@ const counts = {
                                 <div class="relative h-56 rounded-xl border border-dashed border-blue-500/40 bg-gradient-to-br from-blue-950/50 via-[#0d1018] to-[#0a0a0a] flex flex-col items-center justify-center p-6 text-center overflow-hidden">
                                     <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-blue-500/15 text-blue-300 border border-blue-500/30 mb-3">
                                         <span class="size-2 rounded-full bg-blue-400 animate-pulse" />
-                                        En desarrollo
+                                        Puliendo detalles
                                     </span>
                                     <p class="text-2xl font-extrabold tracking-tight text-white">
-                                        Acon<span style="color: var(--accent)">Code</span>
+                                        Gastronomía <span style="color: var(--accent)">MZA</span>
                                     </p>
                                     <p class="text-xs text-white/60 mt-1.5 max-w-xs">
-                                        Próximo lanzamiento · Muy pronto disponible para probar en vivo
+                                        Pedidos por QR en mesa, delivery, take away y tablero de cocina · Próximo lanzamiento
                                     </p>
                                 </div>
                             ) : (
@@ -318,8 +362,8 @@ const counts = {
                                 </div>
                             </div>
 
-                            {(github || link) && (
-                                <footer class="flex items-end justify-start mt-4 gap-x-3">
+                            {(github || link || instagram) && (
+                                <footer class="flex flex-wrap items-end justify-start mt-4 gap-3">
                                     {github && (
                                         <a
                                             href={github}
@@ -331,6 +375,30 @@ const counts = {
                                             Código
                                         </a>
                                     )}
+                                    {instagram && (
+                                        <a
+                                            href={instagram}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:text-white"
+                                        >
+                                            <svg
+                                                class="size-4"
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                                aria-hidden="true"
+                                            >
+                                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                            </svg>
+                                            Instagram
+                                        </a>
+                                    )}
                                     {link && (
                                         <a
                                             href={link}
@@ -338,7 +406,7 @@ const counts = {
                                             rel="noopener noreferrer"
                                             class="flex items-center gap-2 px-4 py-2 text-sm font-medium transition text-white bg-white/10 border border-white/10 rounded-full hover:bg-white/20 hover:text-white"
                                         >
-                                            Saber más
+                                            {category === "aconcode" ? "Visitar web" : "Saber más"}
                                             <svg
                                                 class="size-4"
                                                 aria-hidden="true"
@@ -527,6 +595,7 @@ const counts = {
         tags: string[];
         link?: string;
         github?: string;
+        instagram?: string;
     }
 
     const modal = document.getElementById("project-modal") as HTMLDialogElement;
@@ -621,8 +690,17 @@ const counts = {
                     ${
                         currentProject.github
                             ? `
-                        <a href="${currentProject.github}" target="_blank" class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all">
+                        <a href="${currentProject.github}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all">
                             Ver Código
+                        </a>
+                    `
+                            : ""
+                    }
+                    ${
+                        currentProject.instagram
+                            ? `
+                        <a href="${currentProject.instagram}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-white bg-white/5 border border-white/10 rounded-xl hover:bg-white/10 transition-all">
+                            Ver Instagram (@aconcode)
                         </a>
                     `
                             : ""
@@ -630,7 +708,7 @@ const counts = {
                     ${
                         currentProject.link
                             ? `
-                        <a href="${currentProject.link}" target="_blank" class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-black bg-white rounded-xl hover:bg-gray-200 transition-all">
+                        <a href="${currentProject.link}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 px-6 py-3 text-sm font-semibold text-black bg-white rounded-xl hover:bg-gray-200 transition-all">
                             Visitar Sitio
                         </a>
                     `
